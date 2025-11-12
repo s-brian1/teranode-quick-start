@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  teranode:
+    image: bsv-blockchain/teranode:latest
+    container_name: teranode
+    environment:
+      - NETWORK=mainnet
+      - DB_TYPE=leveldb
+      - DB_PATH=/data/leveldb
+      - RPC_USER=your_rpc_user
+      - RPC_PASSWORD=your_rpc_password
+    ports:
+      - "8332:8332"
+      - "8333:8333"
+    volumes:
+      - teranode_data:/data
+    restart: unless-stopped
+
+volumes:
+  teranode_data:
